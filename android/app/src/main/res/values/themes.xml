@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FocusFlow" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/focusflow_bg</item>
+        <item name="android:colorPrimary">@color/focusflow_bg</item>
+        <item name="android:colorPrimaryDark">@color/focusflow_bg</item>
+        <item name="android:colorAccent">@color/focusflow_accent</item>
+        <item name="android:statusBarColor">@color/focusflow_bg</item>
+        <item name="android:navigationBarColor">@color/focusflow_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

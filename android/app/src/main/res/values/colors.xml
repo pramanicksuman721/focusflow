@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="focusflow_bg">#0A0D0B</color>
+    <color name="focusflow_accent">#C8FF5A</color>
+    <color name="focusflow_accent_ink">#0D1209</color>
+</resources>

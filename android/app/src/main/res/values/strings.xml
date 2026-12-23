@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FocusFlow</string>
+    <string name="channel_alerts_name">Timer alerts</string>
+    <string name="channel_alerts_desc">Sound and notification when a focus session or break ends.</string>
+    <string name="channel_silent_name">Timer alerts (silent)</string>
+    <string name="channel_silent_desc">Quiet notification when the sound option is off in FocusFlow.</string>
+</resources>

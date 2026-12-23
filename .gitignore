@@ -1,0 +1,16 @@
+# Built APKs (rebuild them from source; see android/README.md)
+dist/
+
+# Android local/build files
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/keystore/
+android/keystore.properties
+android/.idea/
+android/*.iml
+android/captures/
+
+# Node
+node_modules/

@@ -57,6 +57,23 @@ On Windows PowerShell, use `$env:PORT=8080; npm start`.
 - **Last 7 days** — Focus minutes for each of the seven local calendar days ending today.
 - **Current streak** — Consecutive days with at least one completed focus session. If today has no session yet, the count runs from yesterday, so the streak does not drop before the day ends. One full missed day resets it to 0.
 
+## Android app
+
+A complete Android Studio project is in [`android/`](android/README.md). It wraps this web app in a Java WebView, bundles every file locally, and works offline. App name **FocusFlow**, package **com.suman.focusflow**.
+
+- Release APK: `dist/FocusFlow-1.0.0-release.apk`
+- Debug APK: `dist/FocusFlow-1.0.0-debug.apk`
+- Install steps and build steps: [`android/README.md`](android/README.md)
+
+After changing web files, refresh the bundled copy and rebuild:
+
+```bash
+bash android/sync-web.sh
+cd android && ./gradlew assembleRelease
+```
+
+The Android shell adds a native completion notification with sound (or silent when the in-app sound is off) using an exact alarm for the timer end time, keeps the timer in a WebView that is not reloaded on rotation, serves the assets from a local origin, and handles the Android back button. The web code only gained an optional `window.FocusFlowAndroid` hook that does nothing in a normal browser.
+
 ## Project structure
 
 ```text
@@ -69,6 +86,8 @@ focusflow/
 ├── assets/
 │   ├── fonts/            Bundled Manrope, Space Grotesk, JetBrains Mono
 │   └── screenshot.png    Preview image used in this README
+├── android/              Android Studio project (Java WebView wrapper)
+├── dist/                 Built APK files (not in git)
 ├── server.mjs            Zero-dependency static server
 ├── package.json          Start script and metadata
 └── README.md

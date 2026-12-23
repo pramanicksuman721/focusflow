@@ -2137,6 +2137,58 @@ kbd {
   }
 }
 
+/* --------------------------------------------------------------------------
+   Touch and Android refinements
+   The look is unchanged. Tap areas grow on touch screens.
+   -------------------------------------------------------------------------- */
+
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
+button,
+a,
+input {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (pointer: coarse) {
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .task-check {
+    position: relative;
+    width: 26px;
+    height: 26px;
+  }
+
+  .task-check::after {
+    content: '';
+    position: absolute;
+    inset: -9px;
+  }
+
+  .task-focus,
+  .task-delete {
+    width: 42px;
+    height: 42px;
+  }
+
+  .active-task-link {
+    position: relative;
+  }
+
+  .active-task-link::after {
+    content: '';
+    position: absolute;
+    inset: -12px -6px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

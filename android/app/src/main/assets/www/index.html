@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0d0b">
+  <meta name="description" content="FocusFlow is a calm Pomodoro timer with a task list, daily stats, and a seven-day focus chart. Your data stays in your browser.">
+  <title>FocusFlow — Focus timer, tasks &amp; daily stats</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#timer">Skip to the timer</a>
+
+  <!-- Icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.2-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4" fill="currentColor" stroke="none"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9.5 2.5h5M12 2.5V5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5Z"/></symbol>
+    <symbol id="i-sessions" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-7"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-volume-off" viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 16.5v4M17 18.5h4"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="FocusFlow home">
+        <img class="brand-mark" src="favicon.svg" width="38" height="38" alt="">
+        <span class="brand-name">Focus<span class="brand-accent">Flow</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Page sections">
+        <a href="#timer">Timer</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#insights">Insights</a>
+      </nav>
+
+      <div class="header-meta">
+        <span class="save-state" id="saveState" title="Tasks and session history are stored in this browser.">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="saveStateText">Saved locally</span>
+        </span>
+        <span class="header-date" id="headerDate">Today</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">Pomodoro, without the noise</p>
+        <h1 id="heroTitle">Deep work, <span class="text-accent">one session</span> at a time.</h1>
+        <p class="hero-sub">A calm focus timer for builders. Pick a task, start the clock, and watch your daily rhythm grow.</p>
+      </div>
+
+      <aside class="shortcut-card" aria-label="Keyboard shortcuts">
+        <span class="shortcut-title">Shortcuts</span>
+        <div class="shortcut-row"><kbd>Space</kbd><span>Start or pause</span></div>
+        <div class="shortcut-row"><kbd>R</kbd><span>Reset timer</span></div>
+      </aside>
+    </section>
+
+    <div class="container app-grid">
+      <section class="card timer-card" id="timer" aria-labelledby="timerHeading">
+        <div class="timer-head">
+          <p class="kicker"><svg class="icon" aria-hidden="true"><use href="#i-timer"></use></svg><span id="timerHeading">Pomodoro timer</span></p>
+          <button type="button" class="icon-btn" id="soundToggle" aria-pressed="true" aria-label="Notification sound" title="Sound on. Click to mute.">
+            <svg class="icon" aria-hidden="true"><use id="soundIcon" href="#i-volume"></use></svg>
+          </button>
+        </div>
+
+        <div class="mode-switch" id="modeSwitch" role="group" aria-label="Timer mode">
+          <button type="button" class="mode-btn is-active" data-mode="focus" aria-pressed="true">
+            <span>Focus</span><small>25 min</small>
+          </button>
+          <button type="button" class="mode-btn" data-mode="shortBreak" aria-pressed="false">
+            <span>Short break</span><small>5 min</small>
+          </button>
+          <button type="button" class="mode-btn" data-mode="longBreak" aria-pressed="false">
+            <span>Long break</span><small>15 min</small>
+          </button>
+        </div>
+
+        <div class="cycle-row">
+          <span id="cycleLabel">Long break in 4 sessions</span>
+          <div class="cycle-dots" id="cycleDots" aria-hidden="true">
+            <span class="cycle-dot"></span>
+            <span class="cycle-dot"></span>
+            <span class="cycle-dot"></span>
+            <span class="cycle-dot"></span>
+          </div>
+        </div>
+
+        <div class="timer-stage">
+          <div class="ring-wrap" id="ringWrap" data-mode="focus" data-running="false" data-status="ready">
+            <div class="ring-glow" aria-hidden="true"></div>
+            <svg class="ring-orbit" viewBox="0 0 320 320" aria-hidden="true">
+              <circle cx="160" cy="160" r="156"></circle>
+            </svg>
+            <svg class="ring" viewBox="0 0 320 320" aria-hidden="true">
+              <circle class="ring-track" cx="160" cy="160" r="142"></circle>
+              <circle class="ring-progress" id="ringProgress" cx="160" cy="160" r="142"></circle>
+            </svg>
+            <div class="ring-content">
+              <span class="ring-mode" id="ringMode">Focus session</span>
+              <span class="ring-time" id="timeDisplay" role="timer" aria-label="25 minutes remaining">25:00</span>
+              <span class="ring-state">
+                <span class="ring-state-dot" aria-hidden="true"></span>
+                <span id="ringState">Ready when you are</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button type="button" class="btn btn-primary" id="startBtn">
+            <svg class="icon" aria-hidden="true"><use id="startIcon" href="#i-play"></use></svg>
+            <span id="startLabel">Start focus</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="resetBtn" title="Reset timer (R)">
+            <svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg>
+            <span>Reset</span>
+          </button>
+        </div>
+
+        <div class="active-task" id="activeTask">
+          <div class="active-task-icon" aria-hidden="true">
+            <svg class="icon"><use href="#i-target"></use></svg>
+          </div>
+          <div class="active-task-copy">
+            <span class="active-task-label">Active task</span>
+            <span class="active-task-title" id="activeTaskTitle">No task selected</span>
+          </div>
+          <span class="active-task-sessions" id="activeTaskSessions" hidden></span>
+          <button type="button" class="active-task-link" id="activeTaskLink">
+            <span>Pick a task</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </button>
+        </div>
+      </section>
+
+      <div class="side-column">
+        <section class="card tasks-card" id="tasks" aria-labelledby="tasksHeading">
+          <div class="card-head">
+            <div>
+              <p class="kicker">Task list</p>
+              <h2 id="tasksHeading">Set your focus</h2>
+            </div>
+            <span class="count-badge" id="openCount">No tasks</span>
+          </div>
+
+          <form class="task-form" id="taskForm" autocomplete="off">
+            <label class="sr-only" for="taskInput">New task</label>
+            <input id="taskInput" name="task" type="text" maxlength="100" placeholder="What will you focus on?" aria-describedby="taskHint">
+            <button type="submit" class="btn-add">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+              <span>Add</span>
+            </button>
+          </form>
+          <p class="form-hint" id="taskHint">Tap the target on a task to show it under the timer.</p>
+
+          <ul class="task-list" id="taskList"></ul>
+
+          <div class="task-footer">
+            <div class="task-progress-copy">
+              <span id="progressLabel">No tasks yet</span>
+              <span id="progressPercent" class="mono">0%</span>
+            </div>
+            <div class="progress-track" id="progressBar" role="progressbar" aria-label="Task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span class="progress-fill" id="progressFill"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card stats-card" id="insights" aria-labelledby="statsHeading">
+          <div class="card-head">
+            <div>
+              <p class="kicker">Insights</p>
+              <h2 id="statsHeading">Your rhythm</h2>
+            </div>
+            <span class="count-badge" id="weekTotal">0 min this week</span>
+          </div>
+
+          <div class="metrics">
+            <div class="metric">
+              <div class="metric-top">
+                <span class="metric-label">Focus today</span>
+                <svg class="icon metric-icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+              </div>
+              <div class="metric-value"><span id="todayMinutes">0</span><small>min</small></div>
+            </div>
+            <div class="metric">
+              <div class="metric-top">
+                <span class="metric-label">Total sessions</span>
+                <svg class="icon metric-icon" aria-hidden="true"><use href="#i-sessions"></use></svg>
+              </div>
+              <div class="metric-value"><span id="totalSessions">0</span></div>
+            </div>
+            <div class="metric">
+              <div class="metric-top">
+                <span class="metric-label">Current streak</span>
+                <svg class="icon metric-icon" aria-hidden="true"><use href="#i-flame"></use></svg>
+              </div>
+              <div class="metric-value"><span id="streakValue">0</span><small id="streakUnit">days</small></div>
+            </div>
+          </div>
+
+          <div class="chart-block">
+            <div class="chart-cap"><span>Last 7 days</span><span>Focus minutes</span></div>
+            <div class="chart" id="chart" role="img" aria-label="Focus minutes per day for the last seven days."></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="site-footer container">
+      <p>FocusFlow <span aria-hidden="true">·</span> Calm focus for people who build.</p>
+      <p>Your tasks and history stay in this browser.</p>
+    </footer>
+  </main>
+
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <p class="noscript">FocusFlow needs JavaScript to run the timer and save your progress.</p>
+  </noscript>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

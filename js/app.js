@@ -201,12 +201,37 @@ function loadState() {
   }
 }
 
+/* --------------------------------------------------------------------------
+   Android shell bridge (optional — the web app works without it)
+   -------------------------------------------------------------------------- */
+
+function nativeBridge() {
+  return typeof window !== 'undefined' && window.FocusFlowAndroid ? window.FocusFlowAndroid : null;
+}
+
+function syncNativeTimer() {
+  const bridge = nativeBridge();
+  if (!bridge) return;
+  try {
+    bridge.syncTimer(
+      Boolean(state.timer.running),
+      state.timer.endAt ? Number(state.timer.endAt) : 0,
+      String(state.timer.mode),
+      Boolean(state.preferences.sound),
+      Number(state.timer.cycleProgress) || 0
+    );
+  } catch {
+    // The web app never depends on the native shell.
+  }
+}
+
 function persist() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
     showStorageWarning();
   }
+  syncNativeTimer();
 }
 
 function showStorageWarning() {
@@ -1048,6 +1073,7 @@ function init() {
     state.timer.remainingMs = Math.min(MODES[state.timer.mode].duration, left);
   }
 
+  syncNativeTimer();
   renderAll();
   syncTicker();
 }
