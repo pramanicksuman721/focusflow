@@ -1,0 +1,14 @@
+{
+  "name": "focusflow",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A polished Pomodoro focus timer with a task list and daily stats. No build step, no backend.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
